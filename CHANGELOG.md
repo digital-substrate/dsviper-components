@@ -12,6 +12,16 @@ This version line is the library's own; it is independent from the
 
 ### Fixed
 
+- **A commit of millions of opcodes no longer freezes the commit-program view.** The view built one
+  row per opcode the moment a database opened, even hidden, and built them again at every state
+  change: a commit writing 4.1 million documents held the application for hours. The rows now come
+  from a table model and are formatted only when the view shows them.
+- **A concept of hundreds of thousands of keys no longer stalls the documents view.** The key list
+  was rebuilt row by row, each with its name read from the database, at every concept change,
+  navigation and state change: with 325 000 keys each took about 19 seconds, most of it spent
+  destroying the previous rows. The list and the key-selection dialog now share a table model that
+  names only the rows on screen; each of these actions now costs the collection of the keys, about
+  one second.
 - **The commits view enables Delete on a head again.** It compared the method `commit_id` with
   the head ids instead of calling it, so the button never enabled.
 
