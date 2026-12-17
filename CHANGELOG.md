@@ -22,6 +22,11 @@ This version line is the library's own; it is independent from the
   destroying the previous rows. The list and the key-selection dialog now share a table model that
   names only the rows on screen; each of these actions now costs the collection of the keys, about
   one second.
+- **The commit program, the key list and the key-selection dialog are table views.** As tree
+  views, they asked the model of every row whether it had children each time it was reset: with
+  the commit-program panel open on a commit of 4.1 million opcodes, a state change took 4 seconds,
+  and a 325 000-key list 0.3 seconds more per action. A table view reads only the rows it paints:
+  0.15 seconds and less than 0.01 seconds.
 - **The commits view enables Delete on a head again.** It compared the method `commit_id` with
   the head ids instead of calling it, so the button never enabled.
 
