@@ -32,9 +32,9 @@ This version line is the library's own; it is independent from the
 
 ### Changed
 
-- **Requires `dsviper >= 1.2.31`**, the first binding to name the Commit opcodes and programs
-  `CommitOpcode*` and `CommitProgram`, which the commit-program views read; earlier wheels call
-  them `ValueOpcode*` and `ValueProgram`.
+- **Requires `dsviper >= 1.2.34`**, which loads a commit faster. The commit-program views already
+  needed 1.2.31, the first binding to name the Commit opcodes and programs `CommitOpcode*` and
+  `CommitProgram`; earlier wheels call them `ValueOpcode*` and `ValueProgram`.
 
 ## [1.2.0] - 2026-06-17
 
